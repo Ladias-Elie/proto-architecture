@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 
 // Informations légales de l'éditeur — à tenir à jour en cas de changement.
 const EDITEUR = {
-  denomination: '[À COMPLÉTER : dénomination sociale]',
+  denomination: 'proto.architecture',
   formeJuridique: "EURL (société d'architecture)",
-  capital: '[À COMPLÉTER : montant] €',
+  capital: '1 000 €',
   adresse: '3 cours Gambetta, 69003 Lyon',
   siret: '913 285 466 00029',
   rcs: 'RCS Lyon 913 285 466',
@@ -51,7 +51,7 @@ export default function MentionsLegalesPage() {
           <Section title="Éditeur du site">
             <p>
               Le site proto-architecture.fr est édité par {EDITEUR.denomination}, {EDITEUR.formeJuridique} au
-              capital de {EDITEUR.capital}, exerçant sous le nom commercial prôto.architecture.
+              capital de {EDITEUR.capital}.
             </p>
             <p>
               Siège social : {EDITEUR.adresse}

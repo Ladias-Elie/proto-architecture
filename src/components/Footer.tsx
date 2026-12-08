@@ -84,7 +84,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar: discreet service links + legal notice */}
-        <div className="mt-8 pt-6 border-t border-border flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-[11px] text-muted-foreground/70">
+        <div className="mt-8 pt-6 border-t border-border flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-muted-foreground">
           <nav aria-label="Services">
             <ul className="flex flex-wrap gap-x-4 gap-y-1">
               {SERVICE_LINKS.map(({ href, label }) => (

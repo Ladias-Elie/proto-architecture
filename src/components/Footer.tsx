@@ -40,22 +40,8 @@ const Footer = () => {
             </a>
           </div>
 
-          {/* Services - Middle */}
-          <nav aria-label="Services" className="space-y-2 flex flex-col justify-start md:items-center">
-            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Services</p>
-            <ul className="space-y-1 md:text-center">
-              {SERVICE_LINKS.map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-xs text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {/* Empty middle column */}
+          <div></div>
 
           {/* Camille Brachet - Right */}
           <div className="space-y-2 flex flex-col justify-start items-end text-right">
@@ -97,8 +83,20 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-border text-xs text-muted-foreground">
-          <Link href="/mentions-legales" className="hover:text-accent transition-colors">
+        {/* Bottom bar: discreet service links + legal notice */}
+        <div className="mt-8 pt-6 border-t border-border flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-muted-foreground">
+          <nav aria-label="Services">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {SERVICE_LINKS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className="hover:text-accent transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Link href="/mentions-legales" className="shrink-0 hover:text-accent transition-colors">
             Mentions légales
           </Link>
         </div>

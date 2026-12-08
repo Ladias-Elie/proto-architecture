@@ -10,8 +10,9 @@ Règle : **une PR par tâche**. Cocher la case et noter le lien de la PR une foi
 - [ ] **#3 Retirer « Architecte DPLG »** → « Architecte EPFL inscrite à l'Ordre » — `src/app/renovation-appartement-lyon/layout.tsx`
 - [ ] **#5 FAQ visibles dans le HTML + schéma FAQPage complet** (`forceMount` ou `<details>`, JSON-LD généré depuis `faqItems`) — pages `*-lyon`, `ui/accordion.tsx`
 - [ ] **#6 Accueil : H1 avec mot-clé, boutons « Parler de mon projet » / « Voir les réalisations », ligne de réassurance** — `Hero.tsx`
-- [ ] **#2 Mentions légales + politique de confidentialité + consentement cookies GA4** (ou passer à un outil exempté) + mention RGPD sous le formulaire — nouvelles pages, `Analytics.tsx`, `Contact.tsx`, `Footer.tsx`
-  - Infos à fournir : SIRET, adresse, n° d'inscription à l'Ordre, assurance, directeur de publication
+- [x] **#2a Page Mentions légales** (`noindex`, adresse uniquement sur cette page) + lien dans le pied de page — `src/app/mentions-legales/page.tsx`, `Footer.tsx`
+  - Reste éventuellement à ajouter : assurance professionnelle (assureur, couverture), n° de TVA intracommunautaire si la société y est assujettie
+- [ ] **#2b Politique de confidentialité + consentement cookies GA4** (ou passer à un outil exempté) + mention RGPD sous le formulaire — nouvelle page, `Analytics.tsx`, `Contact.tsx`, `Footer.tsx`
 - [ ] **#4 Images : redimensionner les sources (≤ 1 600 px, WebP), `loading="lazy"`, supprimer `src/assets/hero-image.jpg`** — `src/assets/**`, `ProjectCarousel.tsx`, `Hero.tsx`, `projets/page.tsx`
 
 ## P2 — Ensuite

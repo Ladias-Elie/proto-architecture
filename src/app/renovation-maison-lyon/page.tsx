@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images CHV (ferme bugiste)
 import heroImage from '@/assets/CHV/images/proto architecture_renovation maison_bugey_01-facade.webp';
@@ -41,45 +42,6 @@ export default function RenovationMaisonLyon() {
     "priceRange": "€€€"
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Quel budget pour rénover une maison ancienne ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Rénovation légère (rafraîchissement, peinture, sols) : 500-800€/m². Rénovation lourde (structure, toiture, planchers, réseaux) : 1 500-2 500€/m². Rénovation globale avec extension : 2 000-3 500€/m². Pour une maison de 150m², comptez entre 225 000€ et 375 000€ en rénovation lourde."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Peut-on rénover une maison en pisé ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Oui, le pisé est un matériau durable qui se rénove très bien avec les techniques adaptées. Il faut respecter la perspirance des murs (pas d'enduit ciment, pas d'isolation par l'extérieur étanche), traiter les remontées capillaires et utiliser des enduits à la chaux. Le pisé offre une excellente inertie thermique."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Faut-il un permis de construire pour rénover une maison ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Une déclaration préalable suffit pour les travaux modifiant l'aspect extérieur (ravalement, fenêtres, toiture). Un permis de construire est nécessaire pour les extensions de plus de 40m² en zone urbaine (20m² hors zone urbaine), les changements de destination, ou si la surface totale dépasse 150m² après travaux (architecte obligatoire)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Combien de temps dure la rénovation d'une maison ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Études et autorisations : 4 à 8 mois. Travaux de rénovation lourde : 8 à 14 mois. Rénovation globale avec extension : 12 à 18 mois. La durée dépend de l'ampleur des travaux, de l'état initial et des contraintes administratives."
-        }
-      },
-    ]
-  };
-
   const steps = [
     { num: "01", title: "Premier échange", desc: "30 min gratuit par téléphone ou visio" },
     { num: "02", title: "Visite sur place", desc: "Rencontre avec le lieu et son potentiel" },
@@ -90,7 +52,7 @@ export default function RenovationMaisonLyon() {
     { num: "07", title: "Chantier", desc: "Suivi et réception des travaux" },
   ];
 
-  const faqItems = [
+  const faqItems: FaqItem[] = [
     {
       question: "Quel budget pour rénover une maison ancienne ?",
       answer: (
@@ -151,6 +113,8 @@ export default function RenovationMaisonLyon() {
       )
     }
   ];
+
+  const faqStructuredData = faqPageSchema(faqItems);
 
   return (
     <div className="min-h-screen">

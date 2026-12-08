@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images
 import heroImage from '@/assets/CHV/images/proto architecture_renovation maison_bugey_03-interieur.webp';
@@ -43,37 +44,6 @@ export default function ArchitecteRenovationLyon() {
     "priceRange": "€€€"
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Quel budget prévoir pour une rénovation à Lyon ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Rénovation légère : 500-800€/m². Rénovation complète : 1200-1800€/m². Rénovation lourde : 1800-2500€/m². Rénovation écologique : 2000-3000€/m²."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Combien coûtent les honoraires d'architecte ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pour une mission complète, les honoraires représentent 8 à 12% du montant des travaux."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Faut-il un permis de construire pour rénover à Lyon ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Déclaration préalable pour modification façade ou création <20m². Permis de construire pour extension >20m² ou surélévation."
-        }
-      }
-    ]
-  };
-
   const steps = [
     { num: "01", title: "Premier échange", desc: "30 min gratuit par téléphone ou visio" },
     { num: "02", title: "Visite sur place", desc: "Rencontre avec le lieu et son potentiel" },
@@ -84,7 +54,7 @@ export default function ArchitecteRenovationLyon() {
     { num: "07", title: "Chantier", desc: "Suivi et réception des travaux" },
   ];
 
-  const faqItems = [
+  const faqItems: FaqItem[] = [
     {
       question: "Quel budget prévoir pour une rénovation à Lyon ?",
       answer: (
@@ -151,6 +121,8 @@ export default function ArchitecteRenovationLyon() {
       )
     },
   ];
+
+  const faqStructuredData = faqPageSchema(faqItems);
 
   return (
     <div className="min-h-screen">

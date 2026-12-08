@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images Colombier (meuble-pont)
 import heroImage from '@/assets/Colombier/images/meuble-pont-chambre-lyon-7-jean-mace-vue-ensemble.webp';
@@ -40,53 +41,6 @@ export default function MobilierSurMesureLyon() {
     "priceRange": "€€"
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Quel budget pour du mobilier sur-mesure ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Meuble-pont / bibliothèque : 3 000-8 000€. Cuisine sur-mesure complète : 8 000-20 000€. Bureau intégré : 2 000-5 000€. Dressing sur-mesure : 3 000-10 000€. Les prix dépendent des dimensions, des matériaux choisis et de la complexité de réalisation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Pourquoi faire appel à un architecte pour du mobilier ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "L'architecte conçoit le mobilier en cohérence avec l'espace global : proportions, lumière, circulation, matériaux. Les plans d'exécution détaillés garantissent une fabrication précise. Le suivi de réalisation assure la qualité de la pose et des finitions."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quels matériaux utilisez-vous ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Valchromat (panneaux de fibres de bois teintés dans la masse), panneaux de fibres de bois Unilin, bois massif local (chêne, hêtre), quincaillerie de qualité. Nous privilégions les matériaux durables, écologiques et fabriqués en Europe."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Combien de temps entre la commande et la pose ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Conception et plans : 2 à 4 semaines. Fabrication en atelier : 4 à 8 semaines. Pose : 1 à 3 jours selon la complexité. Comptez au total 2 à 3 mois entre la validation du projet et la livraison."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Travaillez-vous avec des menuisiers locaux ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Oui, nous collaborons avec des menuisiers et artisans lyonnais. Cette proximité permet des échanges réguliers, des ajustements en cours de fabrication et une réactivité optimale pour la pose."
-        }
-      }
-    ]
-  };
-
   const steps = [
     { num: "01", title: "Premier échange", desc: "Besoins, budget, contraintes de l'espace" },
     { num: "02", title: "Relevé & conception", desc: "Mesures, plans 3D, choix des matériaux" },
@@ -95,7 +49,7 @@ export default function MobilierSurMesureLyon() {
     { num: "05", title: "Pose & livraison", desc: "Installation, ajustements, finitions" },
   ];
 
-  const faqItems = [
+  const faqItems: FaqItem[] = [
     {
       question: "Quel budget pour du mobilier sur-mesure ?",
       answer: (
@@ -167,6 +121,8 @@ export default function MobilierSurMesureLyon() {
       )
     },
   ];
+
+  const faqStructuredData = faqPageSchema(faqItems);
 
   return (
     <div className="min-h-screen">

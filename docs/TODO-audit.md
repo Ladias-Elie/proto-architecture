@@ -8,7 +8,7 @@ Règle : **une PR par tâche**. Cocher la case et noter le lien de la PR une foi
 - [x] **#1a Pied de page : colonne « Services » vers les 5 pages Lyon** — `Footer.tsx` (PR « Link Lyon service pages from footer »)
 - [ ] **#1b Liens vers les pages Lyon depuis l'accueil + liens croisés entre pages Lyon** — `About.tsx`, `src/app/*-lyon/page.tsx`
 - [ ] **#3 Retirer « Architecte DPLG »** → « Architecte EPFL inscrite à l'Ordre » — `src/app/renovation-appartement-lyon/layout.tsx`
-- [ ] **#5 FAQ visibles dans le HTML + schéma FAQPage complet** (`forceMount` ou `<details>`, JSON-LD généré depuis `faqItems`) — pages `*-lyon`, `ui/accordion.tsx`
+- [x] **#5 FAQ visibles dans le HTML + schéma FAQPage complet** (`forceMount` ou `<details>`, JSON-LD généré depuis `faqItems`) — pages `*-lyon`, `ui/accordion.tsx` (PR « Render FAQ answers in HTML and build FAQPage schema from them »)
 - [ ] **#6 Accueil : H1 avec mot-clé, boutons « Parler de mon projet » / « Voir les réalisations », ligne de réassurance** — `Hero.tsx`
 - [x] **#2a Page Mentions légales** (`noindex`, adresse uniquement sur cette page) + lien dans le pied de page — `src/app/mentions-legales/page.tsx`, `Footer.tsx`
   - Reste éventuellement à ajouter : assurance professionnelle (assureur, couverture), n° de TVA intracommunautaire si la société y est assujettie

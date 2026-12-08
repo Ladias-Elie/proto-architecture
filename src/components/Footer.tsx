@@ -1,4 +1,13 @@
+import Link from "next/link";
 import { Instagram, Star } from "lucide-react";
+
+const SERVICE_LINKS = [
+  { href: "/architecte-renovation-lyon", label: "Architecte rénovation Lyon" },
+  { href: "/renovation-appartement-lyon", label: "Rénovation d'appartement" },
+  { href: "/renovation-maison-lyon", label: "Rénovation de maison ancienne" },
+  { href: "/extension-maison-lyon", label: "Extension de maison" },
+  { href: "/mobilier-sur-mesure-lyon", label: "Mobilier sur mesure" },
+];
 
 const Footer = () => {
   return (
@@ -31,8 +40,22 @@ const Footer = () => {
             </a>
           </div>
 
-          {/* Empty middle column */}
-          <div></div>
+          {/* Services - Middle */}
+          <nav aria-label="Services" className="space-y-2 flex flex-col justify-start md:items-center">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Services</p>
+            <ul className="space-y-1 md:text-center">
+              {SERVICE_LINKS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="text-xs text-muted-foreground hover:text-accent transition-colors"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Camille Brachet - Right */}
           <div className="space-y-2 flex flex-col justify-start items-end text-right">

@@ -17,8 +17,12 @@ import {
 } from "@/components/ui/form";
 import emailjs from "@emailjs/browser";
 import { trackEvent } from "@/lib/analytics";
+import { useRef, useState } from "react";
+import Recaptcha, { type RecaptchaHandle } from "@/components/Recaptcha";
+import Honeypot from "@/components/Honeypot";
 
 const formSchema = z.object({
+  website: z.string().optional(), // honeypot
   name: z.string().trim().min(2, { message: "Le nom doit contenir au moins 2 caractères" }).max(100),
   email: z.string().trim().email({ message: "Adresse email invalide" }).max(255),
   phone: z.string().trim().max(20).optional().or(z.literal("")),
@@ -27,10 +31,13 @@ const formSchema = z.object({
 
 const Contact = () => {
   const { toast } = useToast();
+  const recaptchaRef = useRef<RecaptchaHandle>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      website: "",
       name: "",
       email: "",
       phone: "",
@@ -39,6 +46,25 @@ const Contact = () => {
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    // Bot détecté par le honeypot : on simule un succès sans rien envoyer.
+    if (values.website) {
+      toast({
+        title: "Message envoyé !",
+        description: "Merci pour votre intérêt. Je vous recontacterai rapidement.",
+      });
+      form.reset();
+      return;
+    }
+
+    if (!captchaToken) {
+      toast({
+        title: "Vérification requise",
+        description: "Merci de cocher la case « Je ne suis pas un robot ».",
+        variant: "destructive",
+      });
+      return;
+    }
+
     try {
       const SERVICE_ID = "service_af8lfrq";
       const TEMPLATE_ID = "template_etivnz8";
@@ -56,6 +82,7 @@ const Contact = () => {
           from_email: values.email,
           message: formattedMessage,
           to_name: "Proto Architecture",
+          "g-recaptcha-response": captchaToken,
         },
         PUBLIC_KEY
       );
@@ -79,6 +106,9 @@ const Contact = () => {
         description: "Une erreur est survenue. Veuillez réessayer ou envoyer un email direct.",
         variant: "destructive",
       });
+    } finally {
+      // Un jeton reCAPTCHA n'est valable qu'une fois : on réinitialise après chaque tentative.
+      recaptchaRef.current?.reset();
     }
   };
 
@@ -140,7 +170,8 @@ const Contact = () => {
           {/* Right: Form */}
           <div className="border-2 border-border p-8 bg-muted/20">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="relative space-y-6">
+                <Honeypot registration={form.register("website")} />
                 <FormField
                   control={form.control}
                   name="name"
@@ -218,9 +249,12 @@ const Contact = () => {
                   )}
                 />
 
+                <Recaptcha ref={recaptchaRef} onChange={setCaptchaToken} />
+
                 <Button
                   type="submit"
                   size="lg"
+                  disabled={form.formState.isSubmitting}
                   className="w-full font-semibold uppercase tracking-wider"
                 >
                   Envoyer le message

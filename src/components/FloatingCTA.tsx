@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -26,9 +26,12 @@ import { useToast } from '@/hooks/use-toast'
 import emailjs from '@emailjs/browser'
 import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
+import Recaptcha, { type RecaptchaHandle } from '@/components/Recaptcha'
+import Honeypot from '@/components/Honeypot'
 
 // Form Schema
 const projectFormSchema = z.object({
+  website: z.string().optional(), // honeypot
   // Step 1: Type de projet
   projectType: z.enum(['appartement', 'maison', 'commerce', 'autre'], {
     required_error: 'Sélectionnez un type de projet',
@@ -131,10 +134,13 @@ export default function FloatingCTA() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const { toast } = useToast()
+  const recaptchaRef = useRef<RecaptchaHandle>(null)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
 
   const form = useForm<ProjectFormData>({
     resolver: zodResolver(projectFormSchema),
     defaultValues: {
+      website: '',
       projectType: undefined,
       renovationType: undefined,
       surface: '',
@@ -169,6 +175,7 @@ export default function FloatingCTA() {
       setTimeout(() => {
         setCurrentStep(1)
         setIsSuccess(false)
+        setCaptchaToken(null)
         form.reset()
       }, 300)
     }
@@ -205,6 +212,21 @@ export default function FloatingCTA() {
   }
 
   const onSubmit = async (data: ProjectFormData) => {
+    // Bot détecté par le honeypot : on simule un succès sans rien envoyer.
+    if (data.website) {
+      setIsSuccess(true)
+      return
+    }
+
+    if (!captchaToken) {
+      toast({
+        title: 'Vérification requise',
+        description: 'Merci de cocher la case « Je ne suis pas un robot ».',
+        variant: 'destructive',
+      })
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -279,6 +301,7 @@ Envoyé depuis le formulaire multi-étapes
           from_email: data.email,
           message: formattedMessage,
           to_name: 'Proto Architecture',
+          'g-recaptcha-response': captchaToken,
         },
         PUBLIC_KEY
       )
@@ -299,6 +322,8 @@ Envoyé depuis le formulaire multi-étapes
       })
     } finally {
       setIsSubmitting(false)
+      // Un jeton reCAPTCHA n'est valable qu'une fois : on réinitialise après chaque tentative.
+      recaptchaRef.current?.reset()
     }
   }
 
@@ -385,7 +410,8 @@ Envoyé depuis le formulaire multi-étapes
 
               {/* Form Content */}
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="relative">
+                  <Honeypot registration={form.register('website')} />
                   <div className="p-6 min-h-[320px]">
                     {/* Step 1: Type de projet */}
                     <div
@@ -733,6 +759,8 @@ Envoyé depuis le formulaire multi-étapes
                           </FormItem>
                         )}
                       />
+
+                      <Recaptcha ref={recaptchaRef} onChange={setCaptchaToken} />
                     </div>
                   </div>
 

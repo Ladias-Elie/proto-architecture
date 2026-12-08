@@ -96,6 +96,12 @@ const Footer = () => {
             
           </div>
         </div>
+
+        <div className="mt-8 pt-6 border-t border-border text-xs text-muted-foreground">
+          <Link href="/mentions-legales" className="hover:text-accent transition-colors">
+            Mentions légales
+          </Link>
+        </div>
       </div>
     </footer>
   );

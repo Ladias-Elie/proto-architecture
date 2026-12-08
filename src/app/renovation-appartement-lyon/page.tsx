@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images
 import heroImage from '@/assets/123/images/proto architecture_amenagement interieur_Lyon_02.webp';
@@ -38,45 +39,6 @@ export default function RenovationAppartementLyon() {
     "priceRange": "€€€"
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Quel budget pour rénover un appartement à Lyon ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Rénovation légère (peinture, sols) : 500-800€/m². Rénovation complète (cuisine, salle de bain, électricité) : 1 200-1 800€/m². Rénovation lourde (structure, redistribution) : 1 800-2 500€/m². Pour un T3 de 70m², comptez entre 84 000€ et 175 000€ en rénovation complète."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Peut-on rester dans l'appartement pendant les travaux ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pour une rénovation légère ou partielle (une seule pièce), il est possible de rester. Pour une rénovation complète, nous recommandons de quitter le logement pendant la durée des travaux (2 à 5 mois) pour votre confort et pour faciliter l'avancement du chantier."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelles sont les contraintes en copropriété ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "En copropriété, certains travaux nécessitent l'accord de l'assemblée générale : modification des parties communes, changement de fenêtres, percement de murs porteurs. Nous gérons les démarches auprès du syndic et préparons les dossiers pour l'AG."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Faut-il un architecte pour rénover un appartement ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "L'architecte n'est pas obligatoire pour une rénovation intérieure sans modification de façade. Cependant, faire appel à un architecte permet d'optimiser les espaces, de coordonner les artisans, de maîtriser le budget et d'éviter les erreurs coûteuses, surtout pour les appartements anciens avec des contraintes techniques."
-        }
-      },
-    ]
-  };
-
   const steps = [
     { num: "01", title: "Premier échange", desc: "30 min gratuit par téléphone ou visio" },
     { num: "02", title: "Visite sur place", desc: "Rencontre avec le lieu et son potentiel" },
@@ -87,7 +49,7 @@ export default function RenovationAppartementLyon() {
     { num: "07", title: "Chantier", desc: "Suivi et réception des travaux" },
   ];
 
-  const faqItems = [
+  const faqItems: FaqItem[] = [
     {
       question: "Quel budget pour rénover un appartement à Lyon ?",
       answer: (
@@ -148,6 +110,8 @@ export default function RenovationAppartementLyon() {
       )
     },
   ];
+
+  const faqStructuredData = faqPageSchema(faqItems);
 
   return (
     <div className="min-h-screen">

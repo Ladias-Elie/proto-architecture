@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images SSA (chalet avec extension)
 import heroImage from '@/assets/SSA/images/proto architecture_renovation chalet_maurienne_01-facade.webp';
@@ -41,45 +42,6 @@ export default function ExtensionMaisonLyon() {
     "priceRange": "€€€"
   };
 
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Quel budget pour une extension de maison ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Extension de plain-pied : 1 800-2 500€/m². Surélévation : 2 000-3 000€/m². Pour une extension de 30m², comptez entre 54 000€ et 90 000€ selon la complexité et les finitions."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Faut-il un permis de construire pour agrandir sa maison ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Une déclaration préalable suffit pour une extension de moins de 40m² en zone urbaine (20m² hors zone urbaine). Au-delà, un permis de construire est nécessaire. Si la surface totale après extension dépasse 150m², le recours à un architecte est obligatoire."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Peut-on surélever une maison ancienne ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Oui, dans la plupart des cas. Une étude de structure vérifie la capacité portante des fondations et des murs existants. La surélévation en ossature bois est souvent privilégiée pour sa légèreté. Il faut aussi vérifier le PLU (hauteur maximale autorisée) et les distances aux limites de propriété."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Combien de temps pour réaliser une extension ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Études et autorisations : 3 à 6 mois. Travaux d'extension de plain-pied : 4 à 6 mois. Surélévation : 5 à 8 mois. Comptez au total 8 à 14 mois entre le premier échange et la livraison, selon la complexité du projet."
-        }
-      }
-    ]
-  };
-
   const steps = [
     { num: "01", title: "Premier échange", desc: "30 min gratuit par téléphone ou visio" },
     { num: "02", title: "Visite sur place", desc: "Rencontre avec le lieu et son potentiel" },
@@ -90,7 +52,7 @@ export default function ExtensionMaisonLyon() {
     { num: "07", title: "Chantier", desc: "Suivi et réception des travaux" },
   ];
 
-  const faqItems = [
+  const faqItems: FaqItem[] = [
     {
       question: "Quel budget pour une extension de maison ?",
       answer: (
@@ -147,6 +109,8 @@ export default function ExtensionMaisonLyon() {
       )
     },
   ];
+
+  const faqStructuredData = faqPageSchema(faqItems);
 
   return (
     <div className="min-h-screen">

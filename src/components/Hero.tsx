@@ -1,5 +1,6 @@
 'use client'
 
+import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import heroImage from "@/assets/renovation-maison-village.webp";
 import { Button } from "@/components/ui/button";
@@ -19,15 +20,27 @@ const Hero = () => {
           {/* Left: Typography */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-6">
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none text-balance">
+              <p className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none text-balance">
                 prôto.<br/>
                 architecture
-              </h1>
-              
-              <p className="text-xl md:text-2xl font-light leading-relaxed max-w-xl text-balance">
-                Rénovation et transformation de l'habitat existant
               </p>
+
+              <h1 className="text-xl md:text-2xl font-light leading-relaxed max-w-xl text-balance">
+                Architecte écologique à Lyon, rénovation d'appartements et de maisons anciennes
+              </h1>
             </div>
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button asChild size="lg" className="text-base px-8 py-6">
+                <Link href="/#contact">Parler de mon projet</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="text-base px-8 py-6">
+                <Link href="/projets">Voir les réalisations</Link>
+              </Button>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Premier échange gratuit • Architecte EPFL inscrite à l'Ordre
+            </p>
           </div>
 
           {/* Right: Image */}

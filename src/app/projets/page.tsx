@@ -51,7 +51,7 @@ export default function ProjectsPage() {
           <div className="max-w-6xl mx-auto">
             <h1 className="text-2xl font-light text-foreground mb-12">Nos projets</h1>
             <div className="grid md:grid-cols-3 gap-12">
-              {projects.map((project) => (
+              {projects.map((project, index) => (
                 <Link
                   key={project.title}
                   href={`/projets/${project.slug}`}
@@ -70,7 +70,11 @@ export default function ProjectsPage() {
                   {/* Image */}
                   <div className="aspect-[4/3] overflow-hidden bg-muted relative">
                     <img
-                      src={typeof project.coverImage === 'string' ? project.coverImage : project.coverImage.src}
+                      src={project.thumbnail.src}
+                      width={project.thumbnail.width}
+                      height={project.thumbnail.height}
+                      loading={index < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
                       alt={`${project.title} - Projet d'architecture ${project.category} à ${project.location}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />

@@ -102,6 +102,13 @@ import pont_img_2 from "@/assets/Colombier/images/vue-tete-lit-meuble-pont-lyon-
 import pont_img_3 from "@/assets/Colombier/images/meuble-pont-vue-laterale-droite-lyon-rangements.webp";
 import pont_img_4 from "@/assets/Colombier/images/coin-bureau-meuble-pont-lyon-jean-mace.webp";
 
+// Vignettes 900x675 pour la page /projets
+import thumb_bag from "@/assets/covers/renovation-maison-bigourdane.webp";
+import thumb_123 from "@/assets/covers/renovation-cuisine-lyon-7.webp";
+import thumb_chv from "@/assets/covers/transformation-atelier-logement-ain.webp";
+import thumb_ssa from "@/assets/covers/renovation-extension-chalet-savoie.webp";
+import thumb_pont from "@/assets/covers/meuble-pont-sur-mesure-lyon-7.webp";
+
 import type { StaticImageData } from 'next/image'
 
 // Fonction pour créer un slug URL-friendly
@@ -130,6 +137,7 @@ interface ProjectData {
   year: string;
   description: string;
   coverImage: string | StaticImageData;
+  thumbnail: StaticImageData;
   images: (string | StaticImageData)[];
   plans: (string | StaticImageData)[];
   type: string;
@@ -195,6 +203,7 @@ Un soin particulier a été apporté à la conception de mobilier sur-mesure int
 
 Le choix des matériaux (bois massif, pierre naturelle) a été guidé par la recherche d'authenticité, de durabilité et d'harmonie avec le bâti existant, en cohérence avec la personnalité des habitants et l'histoire du lieu.`,
     coverImage: bag_img_1,
+    thumbnail: thumb_bag,
     images: [
       bag_img_1,
       bag_img_2,
@@ -259,6 +268,7 @@ Le choix du valchromat pour ce projet de rénovation d'appartement à Lyon répo
 
 La rénovation d'appartements des années 60 à Lyon présente des contraintes spécifiques : gaines techniques imposantes, volumes parfois réduits, distribution des pièces datée. L'intervention ciblée sur la cuisine et les rangements permet de transformer radicalement la qualité de vie, sans travaux lourds de rénovation structurelle.`,
     coverImage: project123_img_1,
+    thumbnail: thumb_123,
     images: [project123_img_1, project123_img_2, project123_img_3, project123_img_4],
     plans: [project123_plan_1, project123_plan_2, project123_plan_3, project123_plan_4],
     type: "Mission complète",
@@ -310,6 +320,7 @@ La pierre locale apparente est mise en valeur dans les murs intérieurs et les s
 
 Cette démarche de valorisation de l'existant s'inscrit dans une logique de sobriété constructive : limiter les démolitions, réemployer les matériaux de qualité, révéler plutôt que remplacer.`,
     coverImage: chv_img_3,
+    thumbnail: thumb_chv,
     images: [
       chv_img_1,
       chv_img_2,
@@ -389,6 +400,7 @@ Au-delà de l'extension, le projet inclut la rénovation de la salle de bain à 
 
 L'ensemble de ces interventions transforme ce chalet familial en un lieu plus généreux, fonctionnel et adapté aux usages contemporains, tout en valorisant son implantation exceptionnelle au cœur du domaine des Sybelles et son identité alpine authentique.`,
   coverImage: ssa_img_3,
+  thumbnail: thumb_ssa,
   images: [ssa_img_1, ssa_img_2, ssa_img_3, ssa_img_4, ssa_img_5, ssa_img_6, ssa_img_7, ssa_img_8, ssa_img_9, ssa_img_10, ssa_img_11, ssa_img_12, ssa_img_13, ssa_img_14, ssa_img_15, ssa_img_16, ssa_img_17, ssa_img_18, ssa_img_19, ssa_img_20, ssa_img_21],
   plans: [ssa_plan_1, ssa_plan_2, ssa_plan_3, ssa_plan_4, ssa_plan_5, ssa_plan_6, ssa_plan_7, ssa_plan_8],
   type: "Mission de conception et suivi architectural",
@@ -443,6 +455,7 @@ Ce projet a été réalisé en collaboration avec [Vinel & Fils](https://www.ins
 Cette intervention illustre qu'un projet d'aménagement ciblé, même de taille modeste, peut transformer radicalement la qualité de vie dans un appartement. Sans travaux lourds de rénovation structurelle, l'ajout de mobilier sur-mesure optimise les mètres carrés disponibles et permet à une petite chambre de devenir un espace polyvalent, fonctionnel et chaleureux.
 `,
 coverImage: pont_img_1,
+thumbnail: thumb_pont,
 images: [pont_img_1, pont_img_2, pont_img_3, pont_img_4],
 plans: [],
 type: "Mission de conception et suivi architectural",

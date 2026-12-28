@@ -75,6 +75,8 @@ export function ProjectCarousel({
               >
                 <img
                   src={typeof image === 'string' ? image : image.src}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
                   alt={`${title} - ${type} ${index + 1}`}
                   className="w-auto h-auto max-w-full max-h-full object-contain hover:opacity-90 transition-opacity"
                 />
@@ -112,6 +114,8 @@ export function ProjectCarousel({
                   <div className="flex items-center justify-center p-4 min-h-[80vh]">
                     <img
                       src={typeof image === 'string' ? image : image.src}
+                      loading="lazy"
+                      decoding="async"
                       alt={`${title} - ${type} ${index + 1}`}
                       className="w-auto h-auto max-w-full max-h-[90vh] object-contain"
                     />

@@ -35,6 +35,9 @@ const Hero = () => {
             <div className="relative aspect-[3/4] overflow-hidden">
               <img
                 src={heroImage.src}
+                width={heroImage.width}
+                height={heroImage.height}
+                fetchPriority="high"
                 alt="Rénovation architecturale Lyon - transformation maison village"
                 className="absolute inset-0 w-full h-full object-cover"
               />

@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { atelierRef } from '@/lib/schema';
 import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images
@@ -20,18 +21,11 @@ import imgLumiere from '@/assets/BAG/images/maison_bigorre_06-interieur.webp'
 export default function ArchitecteRenovationLyon() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "prôto.architecture - Architecte Rénovation Lyon",
+    "@type": "Service",
+    "name": "Architecte Rénovation Lyon",
     "description": "Architecte rénovation Lyon et alentours. Appartements anciens, maisons en pisé ou pierre, corps de ferme. Approche écologique avec matériaux biosourcés.",
     "url": "https://proto-architecture.fr/architecte-renovation-lyon",
-    "telephone": "+33782156364",
-    "email": "mail@proto-architecture.fr",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lyon",
-      "addressRegion": "Auvergne-Rhône-Alpes",
-      "addressCountry": "FR"
-    },
+    "provider": atelierRef,
     "areaServed": [
       { "@type": "City", "name": "Lyon" },
       { "@type": "City", "name": "Villeurbanne" },
@@ -40,8 +34,7 @@ export default function ArchitecteRenovationLyon() {
       { "@type": "AdministrativeArea", "name": "Isère" },
       { "@type": "AdministrativeArea", "name": "Monts du Lyonnais" }
     ],
-    "serviceType": ["Rénovation appartement Lyon", "Rénovation maison ancienne", "Rénovation maison pisé", "Rénovation corps de ferme", "Mobilier sur-mesure"],
-    "priceRange": "€€€"
+    "serviceType": ["Rénovation appartement Lyon", "Rénovation maison ancienne", "Rénovation maison pisé", "Rénovation corps de ferme", "Mobilier sur-mesure"]
   };
 
   const steps = [

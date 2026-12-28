@@ -1,11 +1,13 @@
 import { Metadata } from 'next'
-import { notFound, redirect } from 'next/navigation'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import Navigation from "@/components/Navigation"
 import Footer from "@/components/Footer"
 import { projects } from "@/data/projects"
 import { ProjectCarousel } from "@/components/ProjectCarousel"
 import { legacyRedirects, legacyIds } from "@/data/redirects"
+import { atelierRef } from "@/lib/schema"
 import BreadcrumbSchema from "@/components/BreadcrumbSchema"
 
 // Generate static paths for all projects at build time
@@ -33,7 +35,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const project = projects.find((p) => p.slug === slug)
+  // Une ancienne URL reprend les métadonnées (dont la canonical) du projet actuel
+  const currentSlug = legacyRedirects[slug] ?? slug
+  const project = projects.find((p) => p.slug === currentSlug)
 
   if (!project) {
     return {
@@ -42,19 +46,19 @@ export async function generateMetadata({
   }
 
   const baseUrl = 'https://proto-architecture.fr'
-  const description = `${project.category} à ${project.location} (${project.year}). ${project.description.substring(0, 140)}...`
+  const description = project.seoDescription
   const imagePath = typeof project.coverImage === 'string' ? project.coverImage : project.coverImage.src
   // URL absolue pour les images OpenGraph/Twitter
   const coverImageUrl = imagePath.startsWith('http') ? imagePath : `${baseUrl}${imagePath}`
 
   return {
-    title: `${project.title} - ${project.location}`,
+    title: project.seoTitle,
     description,
     alternates: {
       canonical: `/projets/${project.slug}`,
     },
     openGraph: {
-      title: `${project.title} - ${project.location}`,
+      title: project.seoTitle,
       description,
       images: [
         {
@@ -70,7 +74,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${project.title} - ${project.location}`,
+      title: project.seoTitle,
       description,
       images: [coverImageUrl],
     },
@@ -86,8 +90,15 @@ export default async function ProjectDetailPage({
   const { slug } = await params
 
   // Vérifier si c'est un ancien ID qui doit être redirigé
+  // (GitHub Pages ne permet pas de 301 : Google traite ce refresh immédiat comme tel)
   if (legacyRedirects[slug]) {
-    redirect(`/projets/${legacyRedirects[slug]}`)
+    const target = `/projets/${legacyRedirects[slug]}`
+    return (
+      <main className="min-h-screen flex items-center justify-center p-8">
+        <meta httpEquiv="refresh" content={`0;url=${target}`} />
+        <p>Cette page a changé d'adresse : <Link href={target} className="underline">voir le projet</Link></p>
+      </main>
+    )
   }
 
   const project = projects.find((p) => p.slug === slug)
@@ -102,12 +113,10 @@ export default async function ProjectDetailPage({
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "name": project.title,
-    "description": project.description,
-    "image": coverImageUrl,
-    "creator": {
-      "@type": "Organization",
-      "name": "prôto.architecture"
-    },
+    "description": project.seoDescription,
+    "url": `https://proto-architecture.fr/projets/${project.slug}`,
+    "image": new URL(coverImageUrl, 'https://proto-architecture.fr').href,
+    "creator": atelierRef,
     "dateCreated": project.year,
     "locationCreated": {
       "@type": "Place",

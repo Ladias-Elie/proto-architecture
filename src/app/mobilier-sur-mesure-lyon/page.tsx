@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { atelierRef } from '@/lib/schema';
 import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images Colombier (meuble-pont)
@@ -21,24 +22,16 @@ import imgCuisineBugey from '@/assets/CHV/images/proto architecture_renovation m
 export default function MobilierSurMesureLyon() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "prôto.architecture - Mobilier Sur-Mesure Lyon",
+    "@type": "Service",
+    "name": "Mobilier Sur-Mesure Lyon",
     "description": "Architecte spécialisé en mobilier sur-mesure à Lyon. Cuisines, bibliothèques, meubles-ponts, bureaux, dressings. Design d'architecte, matériaux écologiques, collaboration avec artisans locaux.",
     "url": "https://proto-architecture.fr/mobilier-sur-mesure-lyon",
-    "telephone": "+33782156364",
-    "email": "mail@proto-architecture.fr",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lyon",
-      "addressRegion": "Auvergne-Rhône-Alpes",
-      "addressCountry": "FR"
-    },
+    "provider": atelierRef,
     "areaServed": [
       { "@type": "City", "name": "Lyon" },
       { "@type": "AdministrativeArea", "name": "Métropole de Lyon" }
     ],
-    "serviceType": ["Mobilier sur-mesure Lyon", "Cuisine sur-mesure", "Meuble-pont", "Agencement intérieur", "Bureau sur-mesure"],
-    "priceRange": "€€"
+    "serviceType": ["Mobilier sur-mesure Lyon", "Cuisine sur-mesure", "Meuble-pont", "Agencement intérieur", "Bureau sur-mesure"]
   };
 
   const steps = [

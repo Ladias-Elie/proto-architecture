@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { atelierRef } from '@/lib/schema';
 import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images CHV (ferme bugiste)
@@ -19,18 +20,11 @@ import imgFacadeBAG from '@/assets/BAG/images/maison_bigorre_11-facade.webp';
 export default function RenovationMaisonLyon() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "prôto.architecture - Rénovation Maison Ancienne Lyon",
+    "@type": "Service",
+    "name": "Rénovation Maison Ancienne Lyon",
     "description": "Architecte spécialisé en rénovation de maisons anciennes à Lyon et région. Maisons en pisé, pierre, corps de ferme. Rénovation lourde, extension, rénovation énergétique. Matériaux biosourcés.",
     "url": "https://proto-architecture.fr/renovation-maison-lyon",
-    "telephone": "+33782156364",
-    "email": "mail@proto-architecture.fr",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lyon",
-      "addressRegion": "Auvergne-Rhône-Alpes",
-      "addressCountry": "FR"
-    },
+    "provider": atelierRef,
     "areaServed": [
       { "@type": "City", "name": "Lyon" },
       { "@type": "AdministrativeArea", "name": "Monts du Lyonnais" },
@@ -38,8 +32,7 @@ export default function RenovationMaisonLyon() {
       { "@type": "AdministrativeArea", "name": "Nord-Isère" },
       { "@type": "AdministrativeArea", "name": "Beaujolais" }
     ],
-    "serviceType": ["Rénovation maison ancienne Lyon", "Rénovation maison pisé", "Rénovation corps de ferme", "Rénovation maison pierre", "Extension maison Lyon"],
-    "priceRange": "€€€"
+    "serviceType": ["Rénovation maison ancienne Lyon", "Rénovation maison pisé", "Rénovation corps de ferme", "Rénovation maison pierre", "Extension maison Lyon"]
   };
 
   const steps = [
@@ -361,7 +354,7 @@ export default function RenovationMaisonLyon() {
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-4">
                   <Image
                     src={imgFacadeBAG}
-                    alt="Rénovation maison bigourdane Bagnère-de-Bigorre"
+                    alt="Rénovation maison bigourdane Bagnères-de-Bigorre"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
@@ -371,7 +364,7 @@ export default function RenovationMaisonLyon() {
                     <h3 className="font-semibold group-hover:text-accent transition-colors">Maison bigourdane</h3>
                     <p className="text-sm text-muted-foreground">Rénovation d'une maison traditionnelle</p>
                   </div>
-                  <span className="text-sm text-muted-foreground">Bagnère-de-Bigorre</span>
+                  <span className="text-sm text-muted-foreground">Bagnères-de-Bigorre</span>
                 </div>
               </Link>
             </div>

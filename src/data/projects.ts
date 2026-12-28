@@ -108,18 +108,16 @@ import thumb_123 from "@/assets/covers/renovation-cuisine-lyon-7.webp";
 import thumb_chv from "@/assets/covers/transformation-atelier-logement-ain.webp";
 import thumb_ssa from "@/assets/covers/renovation-extension-chalet-savoie.webp";
 import thumb_pont from "@/assets/covers/meuble-pont-sur-mesure-lyon-7.webp";
+import thumb_mon from "@/assets/covers/renovation-studio-lyon-3-guillotiere.webp";
 
 import type { StaticImageData } from 'next/image'
 
 // MON : toutes les images déposées dans src/assets/MON/images et src/assets/MON/plan
 // sont chargées automatiquement, par ordre de nom de fichier (01, 02, 03…).
-// La première photo sert de couverture et de vignette.
+// La première photo sert de couverture.
 // Extensions en minuscules (.webp, .jpg, .png). Chemin relatif obligatoire : require.context ignore l'alias @/.
 const mon_images = loadImages(require.context("../assets/MON/images", false, /\.(webp|jpe?g|png)$/));
 const mon_plans = loadImages(require.context("../assets/MON/plan", false, /\.(webp|jpe?g|png)$/));
-
-// Image affichée tant que le dossier de photos d'un projet est vide
-const defaultCover: StaticImageData = { src: "/og-default.jpg", width: 1200, height: 630 };
 
 function loadImages(context: ImageContext): StaticImageData[] {
   return context
@@ -541,8 +539,8 @@ Cette combinaison permet de limiter les consommations d'énergie tout en offrant
 Le studio s'appuie sur une palette de matériaux naturels et simples, travaillés avec soin dans une menuiserie entièrement sur mesure. Les lignes sont épurées, les volumes sobres, et la cuisine blanche se fond dans les murs pour laisser l'espace respirer.
 
 Sur ce fond calme, le projet assume un parti pris plus singulier : un damier jaune au sol. Cette touche de couleur réchauffe le studio, fait rebondir la lumière et devient la signature du lieu.`,
-    coverImage: mon_images[0] ?? defaultCover,
-    thumbnail: mon_images[0] ?? defaultCover,
+    coverImage: mon_images[0],
+    thumbnail: thumb_mon,
     images: mon_images,
     plans: mon_plans,
     type: "Mission de conception et suivi architectural",

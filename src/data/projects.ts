@@ -111,6 +111,23 @@ import thumb_pont from "@/assets/covers/meuble-pont-sur-mesure-lyon-7.webp";
 
 import type { StaticImageData } from 'next/image'
 
+// LYO : toutes les images déposées dans src/assets/LYO/images et src/assets/LYO/plan
+// sont chargées automatiquement, par ordre de nom de fichier (01, 02, 03…).
+// La première photo sert de couverture et de vignette.
+// Extensions en minuscules (.webp, .jpg, .png). Chemin relatif obligatoire : require.context ignore l'alias @/.
+const lyo_images = loadImages(require.context("../assets/LYO/images", false, /\.(webp|jpe?g|png)$/));
+const lyo_plans = loadImages(require.context("../assets/LYO/plan", false, /\.(webp|jpe?g|png)$/));
+
+// Image affichée tant que le dossier de photos d'un projet est vide
+const defaultCover: StaticImageData = { src: "/og-default.jpg", width: 1200, height: 630 };
+
+function loadImages(context: ImageContext): StaticImageData[] {
+  return context
+    .keys()
+    .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }))
+    .map((key) => context(key).default);
+}
+
 // Fonction pour créer un slug URL-friendly
 function slugify(text: string): string {
   return text
@@ -483,6 +500,57 @@ imgCreditUrl: "https://proto-architecture.fr/",
 collaboration: " Vinel & Fils ",
 collaborationUrl: "https://www.instagram.com/vineletfils/",
 },
+  {
+    id: "lyo",
+    title: "Montebello",
+    seoTitle: "Rénovation d'un studio, Lyon 3 Guillotière",
+    seoDescription: "Un appartement divisé en deux logements à Lyon 3, Guillotière : studio de 33 m² avec meuble séparateur sur mesure, laine de bois et damier jaune.",
+    category: "Transformation d'un appartement en 2 logements – studio",
+    location: "Lyon 3, Guillotière, Auvergne-Rhône-Alpes",
+    year: "2026",
+    description: `Au cœur du quartier de la Guillotière à Lyon, ce studio de 33 m² est le premier volet d'un projet de division d'un appartement en deux logements. Orienté au nord, il avait comme enjeu majeur de faire entrer un maximum de lumière. Les deux pièces d'origine sont réunies en un seul volume, dans lequel un meuble sur mesure distingue l'espace de vie de l'espace nuit sans les cloisonner.
+
+### Deux pièces réunies en un seul espace
+
+La suppression de la cloison entre les deux pièces d'origine permet de faire circuler la lumière sur toute la profondeur du logement. L'espace gagne en générosité et en clarté. Chaque mètre carré est pensé pour rester utile, sans que le studio paraisse encombré. Les pièces de service (salle de bain et toilettes) comblent l'arrière de l'appartement.
+
+### Un meuble séparateur entre espace de vie et espace nuit
+
+Pour distinguer les usages sans refermer l'espace, le projet s'appuie sur un meuble sur mesure placé au centre du studio. Il fait office de cloison et regroupe plusieurs fonctions :
+
+- côté nuit : un pied de lit et des étagères de rangement ouvertes
+
+- côté séjour : un support pour le meuble TV et les mêmes étagères traversantes
+
+Ce meuble unique remplace la cloison pleine. Il sépare le coin nuit du séjour tout en laissant passer la lumière, et ajoute du rangement sans consommer de surface supplémentaire.
+
+### Confort thermique en hiver comme en été
+
+Le confort toute l'année guide les choix techniques :
+
+- **Isolation thermique par l'intérieur** en laine de bois, matériau biosourcé qui améliore à la fois la performance thermique et le confort d'été
+
+- **Remplacement des radiateurs**, pour un chauffage plus efficace et mieux adapté au logement
+
+- **Ventilateur de plafond**, qui rafraîchit l'espace en période chaude sans recourir à la climatisation
+
+Cette combinaison permet de limiter les consommations d'énergie tout en offrant un logement agréable en toute saison.
+
+### Une esthétique épurée, assumée et singulière
+
+Le studio s'appuie sur une palette de matériaux naturels et simples, travaillés avec soin dans une menuiserie entièrement sur mesure. Les lignes sont épurées, les volumes sobres, et la cuisine blanche se fond dans les murs pour laisser l'espace respirer.
+
+Sur ce fond calme, le projet assume un parti pris plus singulier : un damier jaune au sol. Cette touche de couleur réchauffe le studio, fait rebondir la lumière et devient la signature du lieu.`,
+    coverImage: lyo_images[0] ?? defaultCover,
+    thumbnail: lyo_images[0] ?? defaultCover,
+    images: lyo_images,
+    plans: lyo_plans,
+    type: "Mission de conception et suivi architectural",
+    projectManagement: "Privée",
+    cost: "52 k€ HT",
+    surfaces: "33 m²",
+    imgCredit: "prôto.architecture",
+  },
 ];
 
 // Génère les projets avec leurs slugs automatiquement

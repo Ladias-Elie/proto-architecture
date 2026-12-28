@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { DEFAULT_OG_IMAGE } from '@/lib/seo'
 import { Providers } from './providers'
 import './globals.css'
 
@@ -34,19 +35,14 @@ export const metadata: Metadata = {
     title: 'prôto.architecture | Architecte Rénovation Lyon',
     description: 'Architecte rénovation Lyon spécialisé en rénovation lourde, énergétique et écologique.',
     images: [
-      {
-        url: '/og-default.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'prôto.architecture — Architecte Rénovation Lyon',
-      },
+      DEFAULT_OG_IMAGE,
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'prôto.architecture | Architecte Rénovation Lyon',
     description: 'Architecte rénovation Lyon spécialisé en rénovation lourde, énergétique et écologique.',
-    images: ['/og-default.jpg'],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,

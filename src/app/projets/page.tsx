@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { DEFAULT_OG_IMAGE } from '@/lib/seo'
 import Link from "next/link"
 import Navigation from "@/components/Navigation"
 import Footer from "@/components/Footer"
@@ -17,11 +18,14 @@ export const metadata: Metadata = {
     url: 'https://proto-architecture.fr/projets',
     locale: 'fr_FR',
     type: 'website',
+    siteName: 'prôto.architecture',
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Projets de Rénovation Lyon | prôto.architecture',
     description: "Découvrez nos projets de rénovation à Lyon. Appartements anciens, maisons en pisé, corps de ferme, extensions.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 }
 

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { DEFAULT_OG_IMAGE } from '@/lib/seo'
 import Navigation from "@/components/Navigation"
 import Hero from "@/components/Hero"
 import About from "@/components/About"
@@ -8,23 +9,26 @@ import Footer from "@/components/Footer"
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Architecte Rénovation Écologique Lyon | prôto.architecture',
+    absolute: 'Architecte Écologique Lyon, Rénovation | prôto.architecture',
   },
-  description: "Architecte rénovation écologique à Lyon. Rénovation lourde d'appartements et maisons anciennes, matériaux biosourcés. Premier échange gratuit.",
+  description: "Architecte écologique à Lyon. Rénovation lourde d'appartements et maisons anciennes, matériaux biosourcés. Premier échange gratuit.",
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Architecte Rénovation Écologique Lyon | prôto.architecture',
-    description: "Architecte rénovation écologique à Lyon. Rénovation lourde d'appartements et maisons anciennes, matériaux biosourcés.",
+    title: 'Architecte Écologique Lyon, Rénovation | prôto.architecture',
+    description: "Architecte écologique à Lyon. Rénovation lourde d'appartements et maisons anciennes, matériaux biosourcés.",
     url: 'https://proto-architecture.fr',
     locale: 'fr_FR',
     type: 'website',
+    siteName: 'prôto.architecture',
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Architecte Rénovation Écologique Lyon | prôto.architecture',
-    description: "Architecte rénovation écologique à Lyon. Rénovation lourde d'appartements et maisons anciennes, matériaux biosourcés.",
+    title: 'Architecte Écologique Lyon, Rénovation | prôto.architecture',
+    description: "Architecte écologique à Lyon. Rénovation lourde d'appartements et maisons anciennes, matériaux biosourcés.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 }
 

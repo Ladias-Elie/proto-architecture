@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import ServiceLinks from '@/components/ServiceLinks';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
@@ -496,6 +497,8 @@ export default function RenovationMaisonLyon() {
             </div>
           </div>
         </section>
+
+        <ServiceLinks title="Nos autres services" current="/renovation-maison-lyon" />
 
         {/* CTA Final */}
         <section className="py-24 bg-foreground text-background">

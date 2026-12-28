@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import ServiceLinks from '@/components/ServiceLinks';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
@@ -94,8 +95,8 @@ export default function ArchitecteRenovationLyon() {
       question: "Faut-il une autorisation d'urbanisme pour rénover à Lyon ?",
       answer: (
         <div className="space-y-3 text-muted-foreground">
-          <p><span className="font-semibold text-foreground">Déclaration préalable :</span> modification façade, création &lt;20m²</p>
-          <p><span className="font-semibold text-foreground">Permis de construire :</span> extension &gt;20m², surélévation, changement de destination</p>
+          <p><span className="font-semibold text-foreground">Déclaration préalable :</span> modification de façade, extension jusqu'à 40m² en zone urbaine (20m² hors zone urbaine)</p>
+          <p><span className="font-semibold text-foreground">Permis de construire :</span> au-delà de ces surfaces, plus de 20m² créés si la maison dépasse 150m² après travaux, changement de destination avec travaux</p>
           <p><span className="font-semibold text-foreground">Pas de démarche :</span> rénovation intérieure sans modification de structure</p>
         </div>
       )
@@ -499,6 +500,8 @@ export default function ArchitecteRenovationLyon() {
             </div>
           </div>
         </section>
+
+        <ServiceLinks title="Nos autres services" current="/architecte-renovation-lyon" />
 
         {/* CTA Final */}
         <section className="py-24 bg-foreground text-background">

@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { DEFAULT_OG_IMAGE } from '@/lib/seo'
 import Navigation from "@/components/Navigation"
 import Hero from "@/components/Hero"
+import { ATELIER_ID } from '@/lib/schema'
 import About from "@/components/About"
 import WhyProto from "@/components/WhyProto"
 import ServiceLinks from "@/components/ServiceLinks"
@@ -37,9 +38,9 @@ export default function HomePage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": ATELIER_ID,
     "name": "prôto.architecture",
     "image": "https://proto-architecture.fr/og-default.jpg",
-    "logo": "https://proto-architecture.fr/og-default.jpg",
     "description": "Architecte rénovation Lyon spécialisé en rénovation lourde, énergétique et écologique d'appartements et maisons anciennes. Matériaux biosourcés et approche durable.",
     "url": "https://proto-architecture.fr",
     "telephone": "+33782156364",
@@ -48,7 +49,6 @@ export default function HomePage() {
       "@type": "PostalAddress",
       "addressLocality": "Lyon",
       "addressRegion": "Auvergne-Rhône-Alpes",
-      "postalCode": "69000",
       "addressCountry": "FR"
     },
     "geo": {

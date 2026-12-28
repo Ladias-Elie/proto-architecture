@@ -35,7 +35,16 @@ export default function ProjectsPage() {
     "@type": "CollectionPage",
     "name": "Projets d'architecture à Lyon",
     "description": "Portfolio des projets architecturaux réalisés par prôto.architecture dans la région lyonnaise.",
-    "url": "https://proto-architecture.fr/projets"
+    "url": "https://proto-architecture.fr/projets",
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": projects.map((project, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": project.title,
+        "url": `https://proto-architecture.fr/projets/${project.slug}`,
+      })),
+    },
   }
 
   return (

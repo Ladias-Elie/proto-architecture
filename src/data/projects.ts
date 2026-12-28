@@ -132,6 +132,11 @@ export function generateSlug(title: string, location: string): string {
 interface ProjectData {
   id: string;
   title: string;
+  /** À fixer quand le titre ou le lieu change, pour garder l'URL publiée. */
+  slug?: string;
+  /** Titre et description affichés dans Google (≈ 45 et 150 caractères). */
+  seoTitle: string;
+  seoDescription: string;
   category: string;
   location: string;
   year: string;
@@ -157,11 +162,14 @@ export interface Project extends ProjectData {
 const projectsData: ProjectData[] = [
   {
     id: "bag",
-    title: "Rénovation d'une maison Bigourdane.",
+    title: "Rénovation d'une maison bigourdane",
+    slug: "renovation-d-une-maison-bigourdane-bagnere-de-bigorre",
+    seoTitle: "Rénovation maison bigourdane, Hautes-Pyrénées",
+    seoDescription: "Rénovation écologique d'une ancienne conciergerie de 110 m² à Bagnères-de-Bigorre : fibre de bois, ouate de cellulose, chaudière bois et solaire.",
     category: "Rénovation (y.c énergétique) d'une ancienne conciergerie et de son annexe",
-    location: "Bagnère-de-Bigorre, Hautes-Pyrénées, Occitanie",
+    location: "Bagnères-de-Bigorre, Hautes-Pyrénées, Occitanie",
     year: "2024",
-    description: `Située dans le parc arboré d'une villa bourgeoise à Bagnère-de-Bigorre, cette ancienne conciergerie fait l'objet d'un projet de rénovation écologique intégrale. L'intervention vise à transformer ce petit bâti au charme patrimonial en une habitation contemporaine, fonctionnelle et performante sur le plan énergétique, tout en préservant ses proportions harmonieuses et son identité architecturale.
+    description: `Située dans le parc arboré d'une villa bourgeoise à Bagnères-de-Bigorre, cette ancienne conciergerie fait l'objet d'un projet de rénovation écologique intégrale. L'intervention vise à transformer ce petit bâti au charme patrimonial en une habitation contemporaine, fonctionnelle et performante sur le plan énergétique, tout en préservant ses proportions harmonieuses et son identité architecturale.
 
 ### Une habitation bigourdane authentique à réhabiliter
 
@@ -232,7 +240,9 @@ Le choix des matériaux (bois massif, pierre naturelle) a été guidé par la re
   },
   {
     id: "123",
-    title: "Rénovation d'une cuisine dans un appartement des années 60.",
+    title: "Rénovation d'une cuisine dans un appartement des années 60",
+    seoTitle: "Rénovation cuisine sur mesure, Lyon 7",
+    seoDescription: "Cuisine et rangements sur mesure en valchromat dans un appartement des années 60 à Lyon 7, quartier Jean Macé. Photos, plans et choix de conception.",
     category: "Mobilier sur mesure",
     location: "Lyon 7, Jean Macé, Auvergne-Rhône-Alpes",
     year: "2021",
@@ -279,7 +289,9 @@ La rénovation d'appartements des années 60 à Lyon présente des contraintes s
   },
   {
     id: "chv",
-    title: "Transformation d'un atelier en logement.",
+    title: "Transformation d'un atelier en logement",
+    seoTitle: "Atelier transformé en logement, Ain",
+    seoDescription: "Transformation d'un atelier de ferme bugiste en logement de 60 m² à Champagne-en-Valromey : laine de bois, pierre apparente et portes réemployées.",
     category: "Rénovation d'une ancienne ferme bugiste",
     location: "Champagne-en-Valromey, Ain, Auvergne-Rhône-Alpes",
     year: "2025",
@@ -350,6 +362,8 @@ Cette démarche de valorisation de l'existant s'inscrit dans une logique de sobr
   {
   id: "ssa",
   title: "Rénovation et extension d’un chalet de montagne",
+  seoTitle: "Rénovation et extension de chalet, Savoie",
+  seoDescription: "Rénovation énergétique et extension de 22 m² d'un chalet familial à Saint-Sorlin-d'Arves : bardage bois, isolation par l'extérieur, pompe à chaleur.",
   category: "Rénovation (y.compris énergétique) et extension d’un chalet",
   location: "Saint-Sorlin-d’Arves, Auvergne-Rhône-Alpes",
   year: "2024",
@@ -415,6 +429,8 @@ L'ensemble de ces interventions transforme ce chalet familial en un lieu plus g�
 {
 id: "Colombier",
 title: "Construction d'un meuble-pont dans un appartement lyonnais",
+seoTitle: "Meuble-pont sur mesure, Lyon 7",
+seoDescription: "Un meuble-pont sur mesure pour dormir, ranger et travailler dans une petite chambre à Lyon 7, Jean Macé. Fabriqué par un menuisier lyonnais.",
 category: "Mobilier sur mesure",
 location: "Lyon 7, Jean Macé, Auvergne-Rhône-Alpes",
 year: "2025",
@@ -472,5 +488,5 @@ collaborationUrl: "https://www.instagram.com/vineletfils/",
 // Génère les projets avec leurs slugs automatiquement
 export const projects: Project[] = projectsData.map((project) => ({
   ...project,
-  slug: generateSlug(project.title, project.location),
+  slug: project.slug ?? generateSlug(project.title, project.location),
 }));

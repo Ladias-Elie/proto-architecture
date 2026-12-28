@@ -8,6 +8,7 @@ import ServiceLinks from '@/components/ServiceLinks';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { atelierRef } from '@/lib/schema';
 import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images
@@ -19,25 +20,17 @@ import imgMeublePont from '@/assets/Colombier/images/meuble-pont-chambre-lyon-7-
 export default function RenovationAppartementLyon() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "prôto.architecture - Rénovation Appartement Lyon",
+    "@type": "Service",
+    "name": "Rénovation Appartement Lyon",
     "description": "Architecte spécialisé en rénovation d'appartements à Lyon. Canuts, haussmannien, années 60. Rénovation complète, cuisine, salle de bain. Matériaux écologiques.",
     "url": "https://proto-architecture.fr/renovation-appartement-lyon",
-    "telephone": "+33782156364",
-    "email": "mail@proto-architecture.fr",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lyon",
-      "addressRegion": "Auvergne-Rhône-Alpes",
-      "addressCountry": "FR"
-    },
+    "provider": atelierRef,
     "areaServed": [
       { "@type": "City", "name": "Lyon" },
       { "@type": "City", "name": "Villeurbanne" },
       { "@type": "AdministrativeArea", "name": "Métropole de Lyon" }
     ],
-    "serviceType": ["Rénovation appartement Lyon", "Rénovation cuisine Lyon", "Rénovation salle de bain Lyon", "Rénovation énergétique appartement", "Rénovation appartement canut"],
-    "priceRange": "€€€"
+    "serviceType": ["Rénovation appartement Lyon", "Rénovation cuisine Lyon", "Rénovation salle de bain Lyon", "Rénovation énergétique appartement", "Rénovation appartement canut"]
   };
 
   const steps = [

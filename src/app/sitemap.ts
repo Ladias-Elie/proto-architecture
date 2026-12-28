@@ -10,49 +10,49 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: '2026-02-16',
+      lastModified: '2026-12-28',
       changeFrequency: 'monthly',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/architecte-renovation-lyon`,
-      lastModified: '2026-02-16',
-      changeFrequency: 'weekly',
+      lastModified: '2026-12-28',
+      changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/renovation-appartement-lyon`,
-      lastModified: '2026-02-16',
-      changeFrequency: 'weekly',
+      lastModified: '2026-12-28',
+      changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/renovation-maison-lyon`,
-      lastModified: '2026-02-16',
-      changeFrequency: 'weekly',
+      lastModified: '2026-12-28',
+      changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/extension-maison-lyon`,
-      lastModified: '2026-02-16',
-      changeFrequency: 'weekly',
+      lastModified: '2026-12-28',
+      changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/mobilier-sur-mesure-lyon`,
-      lastModified: '2026-02-16',
-      changeFrequency: 'weekly',
+      lastModified: '2026-12-28',
+      changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/projets`,
-      lastModified: '2026-02-06',
-      changeFrequency: 'weekly',
+      lastModified: '2026-12-28',
+      changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/a-propos`,
-      lastModified: '2026-02-06',
+      lastModified: '2026-12-28',
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic project pages
   const projectPages: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${baseUrl}/projets/${project.slug}`,
-    lastModified: '2026-02-06',
+    lastModified: '2026-12-28',
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }))

@@ -8,6 +8,7 @@ import ServiceLinks from '@/components/ServiceLinks';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import { atelierRef } from '@/lib/schema';
 import { faqPageSchema, type FaqItem } from '@/lib/faq';
 
 // Images SSA (chalet avec extension)
@@ -20,18 +21,11 @@ import imgFacadeCHV1 from '@/assets/CHV/images/proto architecture_renovation mai
 export default function ExtensionMaisonLyon() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "prôto.architecture - Extension Maison Lyon",
+    "@type": "Service",
+    "name": "Extension Maison Lyon",
     "description": "Architecte spécialisé en extension de maison à Lyon et région. Surélévation, agrandissement, véranda, aménagement de combles. Intégration architecturale et matériaux biosourcés.",
     "url": "https://proto-architecture.fr/extension-maison-lyon",
-    "telephone": "+33782156364",
-    "email": "mail@proto-architecture.fr",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Lyon",
-      "addressRegion": "Auvergne-Rhône-Alpes",
-      "addressCountry": "FR"
-    },
+    "provider": atelierRef,
     "areaServed": [
       { "@type": "City", "name": "Lyon" },
       { "@type": "AdministrativeArea", "name": "Monts du Lyonnais" },
@@ -39,8 +33,7 @@ export default function ExtensionMaisonLyon() {
       { "@type": "AdministrativeArea", "name": "Nord-Isère" },
       { "@type": "AdministrativeArea", "name": "Beaujolais" }
     ],
-    "serviceType": ["Extension maison Lyon", "Surélévation maison", "Agrandissement maison", "Aménagement combles"],
-    "priceRange": "€€€"
+    "serviceType": ["Extension maison Lyon", "Surélévation maison", "Agrandissement maison", "Aménagement combles"]
   };
 
   const steps = [

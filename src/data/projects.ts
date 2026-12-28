@@ -111,12 +111,12 @@ import thumb_pont from "@/assets/covers/meuble-pont-sur-mesure-lyon-7.webp";
 
 import type { StaticImageData } from 'next/image'
 
-// LYO : toutes les images déposées dans src/assets/LYO/images et src/assets/LYO/plan
+// MON : toutes les images déposées dans src/assets/MON/images et src/assets/MON/plan
 // sont chargées automatiquement, par ordre de nom de fichier (01, 02, 03…).
 // La première photo sert de couverture et de vignette.
 // Extensions en minuscules (.webp, .jpg, .png). Chemin relatif obligatoire : require.context ignore l'alias @/.
-const lyo_images = loadImages(require.context("../assets/LYO/images", false, /\.(webp|jpe?g|png)$/));
-const lyo_plans = loadImages(require.context("../assets/LYO/plan", false, /\.(webp|jpe?g|png)$/));
+const mon_images = loadImages(require.context("../assets/MON/images", false, /\.(webp|jpe?g|png)$/));
+const mon_plans = loadImages(require.context("../assets/MON/plan", false, /\.(webp|jpe?g|png)$/));
 
 // Image affichée tant que le dossier de photos d'un projet est vide
 const defaultCover: StaticImageData = { src: "/og-default.jpg", width: 1200, height: 630 };
@@ -501,7 +501,7 @@ collaboration: " Vinel & Fils ",
 collaborationUrl: "https://www.instagram.com/vineletfils/",
 },
   {
-    id: "lyo",
+    id: "mon",
     title: "Montebello",
     seoTitle: "Rénovation d'un studio, Lyon 3 Guillotière",
     seoDescription: "Un appartement divisé en deux logements à Lyon 3, Guillotière : studio de 33 m² avec meuble séparateur sur mesure, laine de bois et damier jaune.",
@@ -541,10 +541,10 @@ Cette combinaison permet de limiter les consommations d'énergie tout en offrant
 Le studio s'appuie sur une palette de matériaux naturels et simples, travaillés avec soin dans une menuiserie entièrement sur mesure. Les lignes sont épurées, les volumes sobres, et la cuisine blanche se fond dans les murs pour laisser l'espace respirer.
 
 Sur ce fond calme, le projet assume un parti pris plus singulier : un damier jaune au sol. Cette touche de couleur réchauffe le studio, fait rebondir la lumière et devient la signature du lieu.`,
-    coverImage: lyo_images[0] ?? defaultCover,
-    thumbnail: lyo_images[0] ?? defaultCover,
-    images: lyo_images,
-    plans: lyo_plans,
+    coverImage: mon_images[0] ?? defaultCover,
+    thumbnail: mon_images[0] ?? defaultCover,
+    images: mon_images,
+    plans: mon_plans,
     type: "Mission de conception et suivi architectural",
     projectManagement: "Privée",
     cost: "52 k€ HT",

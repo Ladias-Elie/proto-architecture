@@ -3,6 +3,7 @@ import Navigation from "@/components/Navigation"
 import Hero from "@/components/Hero"
 import About from "@/components/About"
 import WhyProto from "@/components/WhyProto"
+import ServiceLinks from "@/components/ServiceLinks"
 import Contact from "@/components/Contact"
 import Footer from "@/components/Footer"
 
@@ -112,6 +113,7 @@ export default function HomePage() {
       <Hero />
       <WhyProto />
       <About />
+      <ServiceLinks title="Nos services à Lyon et alentours" />
       <Contact />
       <Footer />
     </div>

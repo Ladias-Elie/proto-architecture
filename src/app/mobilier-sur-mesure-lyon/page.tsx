@@ -150,7 +150,7 @@ export default function MobilierSurMesureLyon() {
 
           <div className="container mx-auto px-8 max-w-6xl relative z-10">
             <div className="max-w-2xl space-y-8">
-              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent-text">
                 Lyon
               </p>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-[0.9]">
@@ -180,7 +180,7 @@ export default function MobilierSurMesureLyon() {
         <section className="py-24 bg-background">
           <div className="container mx-auto px-8 max-w-6xl">
             <div className="max-w-2xl mb-16">
-              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent-text mb-4">
                 Nos réalisations
               </p>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
@@ -195,7 +195,7 @@ export default function MobilierSurMesureLyon() {
             <div className="grid md:grid-cols-3 gap-4">
               {/* Grande carte - Cuisines */}
               <div className="md:col-span-2 md:row-span-2 group rounded-2xl border border-accent/20 hover:border-accent/40 transition-colors bg-accent/5 p-8 flex flex-col justify-between min-h-[400px]">
-                <span className="text-6xl font-bold text-accent/10">01</span>
+                <span aria-hidden className="text-6xl font-bold text-accent/10">01</span>
                 <div>
                   <h3 className="text-2xl font-bold mb-3">Cuisines sur-mesure</h3>
                   <p className="text-muted-foreground mb-4 max-w-md">
@@ -213,7 +213,7 @@ export default function MobilierSurMesureLyon() {
 
               {/* Carte Meubles-ponts */}
               <div className="group rounded-2xl border border-border hover:border-accent/30 transition-colors bg-muted/30 p-6 flex flex-col justify-between min-h-[200px]">
-                <span className="text-4xl font-bold text-accent/10">02</span>
+                <span aria-hidden className="text-4xl font-bold text-accent/10">02</span>
                 <div>
                   <h3 className="text-xl font-bold mb-2">Meubles-ponts & rangements</h3>
                   <p className="text-sm text-muted-foreground">
@@ -225,7 +225,7 @@ export default function MobilierSurMesureLyon() {
 
               {/* Carte Bureaux */}
               <div className="group rounded-2xl border border-border hover:border-accent/30 transition-colors bg-muted/30 p-6 flex flex-col justify-between min-h-[200px]">
-                <span className="text-4xl font-bold text-accent/10">03</span>
+                <span aria-hidden className="text-4xl font-bold text-accent/10">03</span>
                 <div>
                   <h3 className="text-xl font-bold mb-2">Bureaux & espaces de travail</h3>
                   <p className="text-sm text-muted-foreground">
@@ -243,7 +243,7 @@ export default function MobilierSurMesureLyon() {
           <div className="container mx-auto px-8 max-w-6xl">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
-                <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+                <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent-text mb-4">
                   Notre approche
                 </p>
                 <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-8">
@@ -253,7 +253,7 @@ export default function MobilierSurMesureLyon() {
                 <div className="space-y-8">
                   <div className="flex gap-4">
                     <div className="flex-shrink-0 w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                      <span className="text-accent font-bold">01</span>
+                      <span className="text-accent-text font-bold">01</span>
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">Design d'architecte</h3>
@@ -266,7 +266,7 @@ export default function MobilierSurMesureLyon() {
 
                   <div className="flex gap-4">
                     <div className="flex-shrink-0 w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                      <span className="text-accent font-bold">02</span>
+                      <span className="text-accent-text font-bold">02</span>
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">Matériaux choisis</h3>
@@ -279,7 +279,7 @@ export default function MobilierSurMesureLyon() {
 
                   <div className="flex gap-4">
                     <div className="flex-shrink-0 w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                      <span className="text-accent font-bold">03</span>
+                      <span className="text-accent-text font-bold">03</span>
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">Fabrication artisanale</h3>
@@ -292,7 +292,7 @@ export default function MobilierSurMesureLyon() {
 
                   <div className="flex gap-4">
                     <div className="flex-shrink-0 w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                      <span className="text-accent font-bold">04</span>
+                      <span className="text-accent-text font-bold">04</span>
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">Pose et finitions</h3>
@@ -327,7 +327,7 @@ export default function MobilierSurMesureLyon() {
           <div className="container mx-auto px-8 max-w-6xl">
             <div className="flex justify-between items-end mb-16">
               <div>
-                <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+                <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent-text mb-4">
                   Portfolio
                 </p>
                 <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">
@@ -351,7 +351,7 @@ export default function MobilierSurMesureLyon() {
                 </div>
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="font-semibold group-hover:text-accent transition-colors">Cuisine maison bugiste</h3>
+                    <h3 className="font-semibold group-hover:text-accent-text transition-colors">Cuisine maison bugiste</h3>
                     <p className="text-sm text-muted-foreground">Transformation d'un atelier en logement</p>
                   </div>
                   <span className="text-sm text-muted-foreground">Ain</span>
@@ -369,7 +369,7 @@ export default function MobilierSurMesureLyon() {
                 </div>
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="font-semibold group-hover:text-accent transition-colors">Meuble-pont</h3>
+                    <h3 className="font-semibold group-hover:text-accent-text transition-colors">Meuble-pont</h3>
                     <p className="text-sm text-muted-foreground">Construction d'un meuble-pont chambre</p>
                   </div>
                   <span className="text-sm text-muted-foreground">Lyon 7</span>
@@ -383,7 +383,7 @@ export default function MobilierSurMesureLyon() {
         <section className="py-24 bg-muted/30">
           <div className="container mx-auto px-8 max-w-6xl">
             <div className="max-w-2xl mb-16">
-              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent-text mb-4">
                 Processus
               </p>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
@@ -399,7 +399,7 @@ export default function MobilierSurMesureLyon() {
               {steps.map((step, i) => (
                 <div key={i} className="relative group">
                   <div className="bg-background rounded-xl p-4 h-full border border-transparent hover:border-accent transition-colors">
-                    <span className="text-3xl font-bold text-accent/20 group-hover:text-accent/40 transition-colors">
+                    <span aria-hidden className="text-3xl font-bold text-accent/20 group-hover:text-accent/40 transition-colors">
                       {step.num}
                     </span>
                     <h3 className="font-semibold mt-2 mb-1 text-sm">{step.title}</h3>
@@ -418,7 +418,7 @@ export default function MobilierSurMesureLyon() {
         <section className="py-24 bg-background">
           <div className="container mx-auto px-8 max-w-4xl">
             <div className="text-center mb-16">
-              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent-text mb-4">
                 FAQ
               </p>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">
@@ -449,7 +449,7 @@ export default function MobilierSurMesureLyon() {
         <section className="py-24 bg-muted/30">
           <div className="container mx-auto px-8 max-w-6xl">
             <div className="max-w-2xl mb-16">
-              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent-text mb-4">
                 Zone d'intervention
               </p>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">

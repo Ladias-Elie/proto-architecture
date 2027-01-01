@@ -125,7 +125,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
 
             {/* Content */}
             <div className="space-y-2">
-              <h3 className="font-display text-lg font-medium leading-snug tracking-tight group-hover:text-accent transition-colors duration-300">
+              <h3 className="font-display text-lg font-medium leading-snug tracking-tight group-hover:text-accent-text transition-colors duration-300">
                 {project.title}
               </h3>
 
@@ -140,7 +140,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
 
               {/* View project link */}
               <div className="pt-2 overflow-hidden">
-                <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-accent transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-accent-text transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                   Voir le projet
                   <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </span>

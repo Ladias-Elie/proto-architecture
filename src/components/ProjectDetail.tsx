@@ -45,7 +45,7 @@ export default function ProjectDetail({ project, nextProject, prevProject }: Pro
         <div className="absolute bottom-0 left-0 right-0">
           <div className="container mx-auto px-8 pb-12">
             <ScrollAnimate animation="fade-up">
-              <span className="font-mono text-[0.7rem] font-medium tracking-[0.15em] uppercase text-accent mb-4 block">
+              <span className="font-mono text-[0.7rem] font-medium tracking-[0.15em] uppercase text-accent-text mb-4 block">
                 {project.year}
               </span>
             </ScrollAnimate>
@@ -107,7 +107,7 @@ export default function ProjectDetail({ project, nextProject, prevProject }: Pro
 
         {/* Description */}
         <ScrollAnimate animation="fade-up">
-          <div className="max-w-3xl mb-16 prose prose-lg prose-neutral dark:prose-invert prose-headings:font-display prose-headings:tracking-tight prose-p:font-sans prose-p:leading-relaxed prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground">
+          <div className="max-w-3xl mb-16 prose prose-lg prose-neutral dark:prose-invert prose-headings:font-display prose-headings:tracking-tight prose-p:font-sans prose-p:leading-relaxed prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground">
             <ReactMarkdown>
               {project.description}
             </ReactMarkdown>
@@ -125,7 +125,7 @@ export default function ProjectDetail({ project, nextProject, prevProject }: Pro
                     href={project.collaborationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-foreground hover:text-accent transition-colors"
+                    className="text-foreground hover:text-accent-text transition-colors"
                   >
                     {project.collaboration}
                   </a>
@@ -143,7 +143,7 @@ export default function ProjectDetail({ project, nextProject, prevProject }: Pro
                     href={project.imgCreditUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-foreground hover:text-accent transition-colors"
+                    className="text-foreground hover:text-accent-text transition-colors"
                   >
                     {project.imgCredit}
                   </a>
@@ -166,7 +166,7 @@ export default function ProjectDetail({ project, nextProject, prevProject }: Pro
                 <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground mb-2 block">
                   ← Projet précédent
                 </span>
-                <span className="font-display text-lg font-medium group-hover:text-accent transition-colors line-clamp-1">
+                <span className="font-display text-lg font-medium group-hover:text-accent-text transition-colors line-clamp-1">
                   {prevProject.title}
                 </span>
               </Link>
@@ -182,7 +182,7 @@ export default function ProjectDetail({ project, nextProject, prevProject }: Pro
                 <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted-foreground mb-2 block">
                   Projet suivant →
                 </span>
-                <span className="font-display text-lg font-medium group-hover:text-accent transition-colors line-clamp-1">
+                <span className="font-display text-lg font-medium group-hover:text-accent-text transition-colors line-clamp-1">
                   {nextProject.title}
                 </span>
               </Link>

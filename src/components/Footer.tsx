@@ -17,7 +17,7 @@ const Footer = () => {
               href="https://www.instagram.com/proto.architecture/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-accent transition-colors"
+              className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-accent-text transition-colors"
             >
               <Instagram className="w-3.5 h-3.5" strokeWidth={2} />
               @proto.architecture
@@ -26,7 +26,7 @@ const Footer = () => {
               href="https://maps.google.com/?cid=6522312676909855040"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-accent transition-colors"
+              className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-accent-text transition-colors"
             >
               <Star className="w-3.5 h-3.5" strokeWidth={2} />
               Avis Google
@@ -52,9 +52,12 @@ const Footer = () => {
                 className="opacity-60 hover:opacity-100 transition-opacity"
               >
                 <img 
-                  src="https://www.epfl.ch/wp/5.5/wp-content/themes/wp-theme-2018/assets/svg/epfl-logo.svg" 
-                  alt="EPFL" 
-                  className="h-5"
+                  src="/logo-epfl.svg"
+                  width={182}
+                  height={53}
+                  loading="lazy"
+                  alt="EPFL"
+                  className="h-5 w-auto"
                 />
               </a>
 
@@ -67,8 +70,11 @@ const Footer = () => {
               >
                 <img
                   src="/logo-ordre-architectes.png"
+                  width={247}
+                  height={48}
+                  loading="lazy"
                   alt="Ordre des Architectes"
-                  className="h-5"
+                  className="h-5 w-auto"
                 />
               </a>
             </div>
@@ -79,17 +85,17 @@ const Footer = () => {
         {/* Bottom bar: discreet service links + legal notice */}
         <div className="mt-8 pt-6 border-t border-border flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-muted-foreground">
           <nav aria-label="Services">
-            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            <ul className="flex flex-wrap gap-x-4">
               {SERVICE_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-accent transition-colors">
+                  <Link href={href} className="inline-block py-1 hover:text-accent-text transition-colors">
                     {label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <Link href="/mentions-legales" className="shrink-0 hover:text-accent transition-colors">
+          <Link href="/mentions-legales" className="shrink-0 py-1 hover:text-accent-text transition-colors">
             Mentions légales
           </Link>
         </div>

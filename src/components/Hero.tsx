@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
-import heroImage from "@/assets/renovation-maison-village.webp";
+import heroImage from "@/assets/renovation-maison-village-960.webp";
+import heroImageSmall from "@/assets/renovation-maison-village-640.webp";
 import { Button } from "@/components/ui/button";
 
 const Hero = () => {
@@ -48,6 +49,8 @@ const Hero = () => {
             <div className="relative aspect-[3/4] overflow-hidden">
               <img
                 src={heroImage.src}
+                srcSet={`${heroImageSmall.src} ${heroImageSmall.width}w, ${heroImage.src} ${heroImage.width}w`}
+                sizes="(min-width: 1400px) 530px, (min-width: 1024px) 40vw, calc(100vw - 4rem)"
                 width={heroImage.width}
                 height={heroImage.height}
                 fetchPriority="high"

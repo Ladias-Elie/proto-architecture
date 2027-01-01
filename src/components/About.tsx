@@ -129,7 +129,7 @@ const About = () => {
       <div className="container mx-auto px-8">
         {/* Header */}
         <div className="max-w-4xl mb-20">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-6 block">
+          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-accent-text mb-6 block">
             Nos missions
           </span>
           <h2 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-8 text-balance">
@@ -157,7 +157,7 @@ const About = () => {
                   <p className="text-muted-foreground mb-6 flex-grow">
                     {mission.brief}
                   </p>
-                  <div className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent">
+                  <div className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent-text">
                     En savoir plus
                     <span className="transform group-hover:translate-x-1 transition-transform">→</span>
                   </div>

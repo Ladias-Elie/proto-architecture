@@ -72,7 +72,7 @@ export default function ProjectsPage() {
                 >
                   {/* Titre en haut */}
                   <div className="mb-3 min-h-[2.5rem] flex items-start justify-between gap-4">
-                    <h2 className="text-sm font-medium text-foreground group-hover:text-accent transition-colors duration-300 leading-snug">
+                    <h2 className="text-sm font-medium text-foreground group-hover:text-accent-text transition-colors duration-300 leading-snug">
                       {project.title}
                     </h2>
                     <span className="text-xs text-muted-foreground whitespace-nowrap pt-0.5">

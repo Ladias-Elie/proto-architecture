@@ -114,11 +114,13 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Navigation />
-      <Hero />
-      <WhyProto />
-      <About />
-      <ServiceLinks title="Nos services à Lyon et alentours" />
-      <Contact />
+      <main>
+        <Hero />
+        <WhyProto />
+        <About />
+        <ServiceLinks title="Nos services à Lyon et alentours" />
+        <Contact />
+      </main>
       <Footer />
     </div>
   )

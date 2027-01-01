@@ -27,7 +27,7 @@ const WhyProto = () => {
       <div className="container mx-auto px-8">
         {/* Header */}
         <div className="max-w-4xl mb-20">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-6 block">
+          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-accent-text mb-6 block">
             Notre approche
           </span>
           <h2 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-8 text-balance">

@@ -117,7 +117,7 @@ const Contact = () => {
       <div className="container mx-auto px-8">
         {/* Header */}
         <div className="max-w-4xl mb-20">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-6 block">
+          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-accent-text mb-6 block">
             Contact
           </span>
           <h2 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-8 text-balance">
@@ -139,7 +139,7 @@ const Contact = () => {
                 <h3 className="text-xs uppercase tracking-widest font-semibold mb-3 text-muted-foreground">Email</h3>
                 <a
                   href="mailto:mail@proto-architecture.fr"
-                  className="text-lg hover:text-accent transition-colors block"
+                  className="text-lg hover:text-accent-text transition-colors block"
                   onClick={() => trackEvent({ category: "Contact", action: "Click Email", label: "Contact Section Email" })}
                 >
                   mail@proto-architecture.fr
@@ -150,7 +150,7 @@ const Contact = () => {
                 <h3 className="text-xs uppercase tracking-widest font-semibold mb-3 text-muted-foreground">Téléphone</h3>
                 <a
                   href="tel:+33782156364"
-                  className="text-lg hover:text-accent transition-colors block"
+                  className="text-lg hover:text-accent-text transition-colors block"
                   onClick={() => trackEvent({ category: "Contact", action: "Click Phone", label: "Contact Section Phone" })}
                 >
                   07 82 15 63 64

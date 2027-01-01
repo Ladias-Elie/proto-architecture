@@ -58,9 +58,9 @@ export default function MentionsLegalesPage() {
               <br />
               SIRET : {EDITEUR.siret} — {EDITEUR.rcs}
               <br />
-              Email : <a href={`mailto:${EDITEUR.email}`} className="underline hover:text-accent">{EDITEUR.email}</a>
+              Email : <a href={`mailto:${EDITEUR.email}`} className="underline hover:text-accent-text">{EDITEUR.email}</a>
               <br />
-              Téléphone : <a href={`tel:${EDITEUR.telephoneHref}`} className="underline hover:text-accent">{EDITEUR.telephone}</a>
+              Téléphone : <a href={`tel:${EDITEUR.telephoneHref}`} className="underline hover:text-accent-text">{EDITEUR.telephone}</a>
             </p>
           </Section>
 
@@ -81,7 +81,7 @@ export default function MentionsLegalesPage() {
                 href="https://www.architectes.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-accent"
+                className="underline hover:text-accent-text"
               >
                 architectes.org
               </a>
@@ -103,7 +103,7 @@ export default function MentionsLegalesPage() {
                 href="https://github.com/contact"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-accent"
+                className="underline hover:text-accent-text"
               >
                 github.com/contact
               </a>
@@ -124,12 +124,12 @@ export default function MentionsLegalesPage() {
               utilisées uniquement pour répondre à votre demande et ne sont ni vendues ni cédées à des tiers.
               Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos
               données en écrivant à{' '}
-              <a href={`mailto:${EDITEUR.email}`} className="underline hover:text-accent">{EDITEUR.email}</a>.
+              <a href={`mailto:${EDITEUR.email}`} className="underline hover:text-accent-text">{EDITEUR.email}</a>.
             </p>
           </Section>
 
           <p className="text-sm text-muted-foreground">
-            <Link href="/" className="underline hover:text-accent">Retour à l'accueil</Link>
+            <Link href="/" className="underline hover:text-accent-text">Retour à l'accueil</Link>
           </p>
         </div>
       </main>

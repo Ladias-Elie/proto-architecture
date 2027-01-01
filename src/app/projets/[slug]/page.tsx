@@ -231,7 +231,7 @@ export default async function ProjectDetailPage({
                       href={project.collaborationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground hover:text-accent transition-colors underline"
+                      className="text-foreground hover:text-accent-text transition-colors underline"
                     >
                       {project.collaboration}
                     </a>
@@ -252,7 +252,7 @@ export default async function ProjectDetailPage({
                       href={project.imgCreditUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground hover:text-accent transition-colors underline"
+                      className="text-foreground hover:text-accent-text transition-colors underline"
                     >
                       {project.imgCredit}
                     </a>

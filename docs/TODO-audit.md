@@ -18,9 +18,9 @@ Règle : **une PR par tâche**. Cocher la case et noter le lien de la PR une foi
 ## P2 — Ensuite
 
 - [ ] **#7 Charger la police Inter avec `next/font`** — `layout.tsx`, `globals.css`
-- [ ] **#8 Alléger le JavaScript** : retirer `'use client'` des pages, React Query et un toaster, dépendances et composants morts — `providers.tsx`, `package.json`
+- [ ] **#8 Alléger le JavaScript** : retirer `'use client'` des pages, dépendances et composants morts — `providers.tsx`, `package.json`
 - [ ] **#9 Anciennes URL de projets** : `noindex` + canonical + redirection meta — `projets/[slug]/page.tsx`
-- [ ] **#10 Contraste de l'orange** : créer `--accent-text` plus foncé pour le texte — `globals.css`
+- [x] **#10 Contraste de l'orange** : créer `--accent-text` plus foncé pour le texte — `globals.css`
 - [ ] **#11 Bouton Contact du menu → vrai lien `/#contact`** — `Navigation.tsx`, `a-propos/page.tsx`
 - [ ] **#12 Données structurées** : code postal 69000, `@id` unique de l'atelier, vrai logo, images absolues, `ItemList` — `page.tsx`, pages `*-lyon`, `projets/[slug]`
 - [ ] **#13 Titres/descriptions SEO des projets** (`seoTitle`, `seoDescription`, « Bagnères ») — `src/data/projects.ts`
@@ -34,4 +34,5 @@ Règle : **une PR par tâche**. Cocher la case et noter le lien de la PR une foi
 
 ## P4 — Hygiène technique (peut être regroupé en une PR)
 
-- [ ] #18 `<main>` sur l'accueil · #19 hiérarchie des titres · #20 `aria-label`/`aria-expanded` du menu mobile · #21 logo EPFL en local · #22 retirer `keywords` · #23 sitemap `monthly` · #24 GA seulement en production · #26 renommer le paquet + README · #27 image OG par page service
+- [x] #18 `<main>` sur l'accueil · #21 logo EPFL en local
+- [ ] #19 hiérarchie des titres · #20 `aria-label`/`aria-expanded` du menu mobile · #22 retirer `keywords` · #23 sitemap `monthly` · #24 GA seulement en production · #26 renommer le paquet + README · #27 image OG par page service

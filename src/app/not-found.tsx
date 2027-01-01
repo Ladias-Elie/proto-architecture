@@ -17,7 +17,7 @@ export default function NotFound() {
           </p>
         </div>
 
-        <Link href="/" className="inline-block text-accent hover:text-foreground transition-colors border-b border-accent">
+        <Link href="/" className="inline-block text-accent-text hover:text-foreground transition-colors border-b border-accent">
           Retour à l'accueil
         </Link>
       </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { cn } from '@/lib/utils'
 
 // Clé de site reCAPTCHA v2 ("Je ne suis pas un robot") — publique, sans risque dans le code.
 // La clé secrète associée est configurée dans EmailJS, qui vérifie le jeton côté serveur.
@@ -75,8 +76,11 @@ const Recaptcha = forwardRef<RecaptchaHandle, RecaptchaProps>(({ onChange, class
   }))
 
   useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
     let cancelled = false
-    loadRecaptcha()
+
+    const renderWidget = () => loadRecaptcha()
       .then((grecaptcha) => {
         const el = containerRef.current
         if (cancelled || !el || widgetIdRef.current !== null) return
@@ -91,12 +95,27 @@ const Recaptcha = forwardRef<RecaptchaHandle, RecaptchaProps>(({ onChange, class
         })
       })
       .catch((error) => console.error(error))
+
+    // reCAPTCHA pèse ~400 Ko et dépose des cookies Google : on ne le charge
+    // que lorsque le visiteur approche du formulaire.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        renderWidget()
+      },
+      { rootMargin: '600px 0px' }
+    )
+    observer.observe(container)
+
     return () => {
       cancelled = true
+      observer.disconnect()
     }
   }, [])
 
-  return <div ref={containerRef} className={className} />
+  // Hauteur du widget réservée pour limiter le décalage du bouton d'envoi au chargement.
+  return <div ref={containerRef} className={cn('min-h-[78px]', className)} />
 })
 
 Recaptcha.displayName = 'Recaptcha'
